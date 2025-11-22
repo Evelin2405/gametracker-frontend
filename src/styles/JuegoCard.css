@@ -1,0 +1,112 @@
+/* src/components/JuegoCard.css */
+
+/*
+   =================================================================
+   VISTA BIBLIOTECA Y TARJETA (Biblioteca, JuegoCard)
+   =================================================================
+*/
+
+.juegos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.juego-card {
+    background-color: var(--bg-secondary);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.juego-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Contenedor de la Imagen */
+.card-image-container {
+    height: 200px; /* Altura fija para uniformidad */
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.card-portada {
+    width: 100%;
+    height: 100%; /* Ajustado al contenedor */
+    object-fit: cover;
+    display: block; /* opcional: evita gaps/espacios de imagen inline */
+}
+
+/* Placeholder si no hay imagen */
+.card-portada.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--border-color);
+    color: var(--text-light);
+    font-size: 1.1rem;
+    height: 100%;
+}
+
+.juego-card h3 {
+    color: var(--text-light);
+    font-size: 1.3rem;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.card-actions {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-around;
+    gap: 5px;
+}
+
+.card-actions a,
+.card-actions button {
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    flex-grow: 1;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Estilos de Botones Específicos */
+.card-actions .btn-details {
+    background-color: var(--border-color);
+    color: var(--text-light);
+}
+
+.card-actions .btn-edit {
+    background-color: var(--accent-color);
+    color: var(--bg-dark);
+}
+
+.card-actions .btn-delete {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.card-actions .btn-details:hover {
+    background-color: #5a5d6c;
+}
+
+.card-actions .btn-edit:hover {
+    background-color: #69ff94;
+}
+
+/* Ajustes Responsive para la cuadrícula */
+@media (max-width: 768px) {
+    .juegos-grid {
+        grid-template-columns: 1fr; /* Una columna en móviles */
+    }
+}
